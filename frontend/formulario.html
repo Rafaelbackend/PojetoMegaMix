@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Administrativo - MegaMix Store</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .login-box { max-width: 400px; margin: 80px auto; padding: 30px; border: 1px solid #ccc; border-radius: 8px; font-family: Arial, sans-serif; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: bold; }
+        .form-group input { width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        .btn-enviar { width: 100%; padding: 12px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; margin-bottom: 15px; }
+        .feedback-msg { margin-top: 15px; padding: 10px; border-radius: 4px; display: none; text-align: center; font-weight: bold; }
+        .sucesso { background-color: #d4edda; color: #155724; }
+        .erro { background-color: #f8d7da; color: #721c24; }
+        
+        /* Estilização para a troca entre telas */
+        .alternar-link { text-align: center; margin-top: 15px; font-size: 14px; }
+        .alternar-link a { color: #007bff; text-decoration: none; cursor: pointer; font-weight: bold; }
+        .alternar-link a:hover { text-decoration: underline; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <main class="login-box" id="container-login">
+        <h2>Área Restrita (Admin)</h2>
+        <p>Faça login para gerenciar o catálogo de produtos.</p>
+        
+        <form id="form-login-restrito">
+            <div class="form-group">
+                <label for="email">E-mail do Administrador:</label>
+                <input type="email" id="email" required placeholder="exemplo@megamix.com">
+            </div>
+            <div class="form-group">
+                <label for="senha">Senha de Acesso:</label>
+                <input type="password" id="senha" required placeholder="Digite sua senha">
+            </div>
+            <button type="submit" class="btn-enviar">Entrar no Sistema</button>
+        </form>
+
+        <div class="alternar-link">
+            Não tem uma conta? <a onclick="alternarTelas()">Cadastre-se aqui</a>
+        </div>
+
+        <div id="mensagem" class="feedback-msg"></div>
+    </main>
+
+    <main class="login-box hidden" id="container-cadastro">
+        <h2>Criar Nova Conta</h2>
+        <p>Preencha os campos abaixo para se cadastrar no sistema.</p>
+        
+        <form id="form-cadastro-usuario">
+            <div class="form-group">
+                <label for="cad-nome">Nome Completo:</label>
+                <input type="text" id="cad-nome" required placeholder="Seu nome completo">
+            </div>
+            <div class="form-group">
+                <label for="cad-email">E-mail de Acesso:</label>
+                <input type="email" id="cad-email" required placeholder="seuemail@exemplo.com">
+            </div>
+            <div class="form-group">
+                <label for="cad-senha">Senha de Acesso:</label>
+                <input type="password" id="cad-senha" required placeholder="Crie uma senha forte">
+            </div>
+            <button type="submit" class="btn-enviar" style="background-color: #007bff;">Finalizar Cadastro</button>
+        </form>
+
+        <div class="alternar-link">
+            Já possui uma conta? <a onclick="alternarTelas()">Faça o Login</a>
+        </div>
+
+        <div id="mensagem-cadastro" class="feedback-msg"></div>
+    </main>
+
+    <script>
+        // Função simples para alternar a exibição visual entre a tela de Login e a de Cadastro
+        function alternarTelas() {
+            document.getElementById('container-login').classList.toggle('hidden');
+            document.getElementById('container-cadastro').classList.toggle('hidden');
+            document.getElementById('mensagem').style.display = 'none';
+            document.getElementById('mensagem-cadastro').style.display = 'none';
+        }
+
+        // --- LÓGICA DO FORMULÁRIO DE LOGIN (CORRIGIDO) ---
+        document.getElementById('form-login-restrito').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const senha = document.getElementById('senha').value;
+            const msgElement = document.getElementById('mensagem');
+
+            msgElement.style.display = 'block';
+            msgElement.className = 'feedback-msg';
+            msgElement.innerText = 'Autenticando credenciais... 🔒';
+
+            try {
+                // CORRIGIDO: Agora batendo certinho na URL completa do seu backend Express
+                const resposta = await fetch('http://localhost:5000/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, senha })
+                });
+
+                const dados = await resposta.json();
+
+                if (!resposta.ok) {
+                    throw new Error(dados.erro || "Falha ao realizar login.");
+                }
+
+                localStorage.setItem('token_megamix', dados.token);
+                
+                msgElement.classList.add('sucesso');
+                msgElement.innerText = 'Login efetuado com sucesso! Redirecionando... 🚀';
+                
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+
+            } catch (erro) {
+                msgElement.classList.add('erro');
+                msgElement.innerText = `⚠️ ${erro.message}`;
+            }
+        });
+
+        // --- NOVA LÓGICA DO FORMULÁRIO DE CADASTRO ---
+        document.getElementById('form-cadastro-usuario').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const nome = document.getElementById('cad-nome').value;
+            const email = document.getElementById('cad-email').value;
+            const senha = document.getElementById('cad-senha').value;
+            const msgCadElement = document.getElementById('mensagem-cadastro');
+
+            msgCadElement.style.display = 'block';
+            msgCadElement.className = 'feedback-msg';
+            msgCadElement.innerText = 'Processando novo cadastro... ⏳';
+
+            try {
+                // Dispara os dados para a rota que criamos no passo anterior
+                const resposta = await fetch('http://localhost:5000/api/auth/cadastro', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nome, email, senha })
+                });
+
+                const dados = await resposta.json();
+
+                if (!resposta.ok) {
+                    throw new Error(dados.erro || "Falha ao realizar o cadastro.");
+                }
+
+                msgCadElement.classList.add('sucesso');
+                msgCadElement.innerText = 'Conta criada com sucesso! Mudando para tela de login... 🎉';
+
+                // Reseta o formulário e volta para a tela de login após 2 segundos
+                setTimeout(() => {
+                    document.getElementById('form-cadastro-usuario').reset();
+                    alternarTelas();
+                }, 2000);
+
+            } catch (erro) {
+                msgCadElement.classList.add('erro');
+                msgCadElement.innerText = `⚠️ ${erro.message}`;
+            }
+        });
+    </script>
+</body>
+</html>

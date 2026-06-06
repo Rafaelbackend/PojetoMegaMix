@@ -1,0 +1,229 @@
+/* RESET DE ESTILOS DIRETOS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #0b0b0b; /* Fundo escuro luxuoso alinhado ao banner */
+    color: #f5f5f5;
+    padding-top: 80px; /* Evita que a navbar fixa cubra o banner */
+}
+
+/* NAVBAR PREMIUM FIXA */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: rgba(17, 17, 17, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(223, 179, 76, 0.2);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.nav-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-brand {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.gold-text {
+    color: #dfb34c;
+    text-shadow: 0 0 10px rgba(223, 179, 76, 0.3);
+}
+
+.btn-nav-admin {
+    text-decoration: none;
+    color: #111;
+    background: linear-gradient(135deg, #dfb34c, #bfa03a);
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 4px 15px rgba(223, 179, 76, 0.4);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-nav-admin:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(223, 179, 76, 0.6);
+    background: linear-gradient(135deg, #ffd466, #dfb34c);
+}
+
+/* AREA DO BANNER */
+.main-banner {
+    width: 100%;
+    max-width: 1200px;
+    margin: 20px auto 0 auto;
+    padding: 0 20px;
+}
+
+.banner-img {
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    border: 1px solid rgba(223, 179, 76, 0.15);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* CONTEÚDO CENTRAL */
+.main-content {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.welcome-section {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.welcome-section h2 {
+    font-size: 32px;
+    color: #ffffff;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.welcome-section p {
+    color: #aaa;
+    font-size: 16px;
+}
+
+/* GRID DOS CARDS */
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 35px;
+}
+
+/* ESTRUTURA DOS CARDS */
+.custom-card {
+    background: #161616;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #252525;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.custom-card:hover {
+    transform: translateY(-12px);
+    border-color: #dfb34c;
+    box-shadow: 0 20px 40px rgba(223, 179, 76, 0.15);
+}
+
+/* BLOCO DAS IMAGENS DOS CARDS */
+.card-image-box {
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+    position: relative;
+    background: #111;
+}
+
+.card-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Recorta e centraliza as fotos sem distorcer */
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.custom-card:hover .card-image-box img:not(.avon-logo-img) {
+    transform: scale(1.08); /* Zoom elegante no hover */
+}
+
+/* Customização para o card transparente da Avon */
+.avon-bg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    padding: 30px;
+}
+
+.avon-logo-img {
+    max-width: 80% !important;
+    height: auto !important;
+    object-fit: contain !important;
+}
+
+/* TEXTOS DOS CARDS */
+.card-body {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-body h3 {
+    font-size: 22px;
+    color: #ffffff;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.card-body p {
+    color: #aaaaaa;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    flex-grow: 1;
+}
+
+/* BOTÃO DOS CARDS */
+.card-button {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background-color: #222222;
+    color: #dfb34c;
+    border: 1px solid rgba(223, 179, 76, 0.4);
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.custom-card:hover .card-button {
+    background: linear-gradient(135deg, #dfb34c, #bfa03a);
+    color: #111;
+    border-color: transparent;
+    box-shadow: 0 5px 15px rgba(223, 179, 76, 0.3);
+}
+
+/* FOOTER COERENTE */
+.main-footer {
+    text-align: center;
+    padding: 40px;
+    background-color: #0f0f0f;
+    margin-top: 80px;
+    border-top: 1px solid #1f1f1f;
+    color: #666666;
+    font-size: 14px;
+}

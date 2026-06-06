@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doces Caseiros - MegaMix Store</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+         <h1>Sabores intensos em cada pedaço</h1>
+    </header>
+
+    <main>
+        <div id="loading" style="padding: 20px; font-weight: bold; font-size: 1.2rem; text-align: center;">
+            Carregando catálogo de delícias... 🍬
+        </div>
+
+        <section id="vitrine-doces" class="products-grid">
+            </section>
+
+        <section class="order-form">
+            <h2>Faça seu pedido</h2>
+            <form action="#" method="POST">
+                <input type="text" name="pedido" placeholder="Seu pedido aqui!" required>
+                <button type="submit">Enviar</button>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api/produtos';
+
+        async function carregarDoces() {
+            const vitrine = document.getElementById('vitrine-doces');
+            const loadingMsg = document.getElementById('loading');
+            
+            try {
+                // 1. Busca todos os produtos do back-end
+                const resposta = await fetch(API_URL);
+                const produtos = await resposta.json();
+
+                // 2. Filtra para pegar APENAS os produtos da categoria "Doces"
+                const doces = produtos.filter(p => p.categoria === 'Doces');
+
+                // 3. Esconde/Limpa a mensagem de "Carregando..." de forma elegante
+                if (loadingMsg) {
+                    loadingMsg.style.display = 'none';
+                }
+                
+                vitrine.innerHTML = '';
+
+                if (doces.length === 0) {
+                    vitrine.innerHTML = '<p style="color: #777; text-align: center; width: 100%; grid-column: 1 / -1; padding: 20px;">Nenhum doce gourmet cadastrado no momento. 🍫</p>';
+                    return;
+                }
+
+                // 4. Renderiza cada doce herdando o visual do seu style.css
+                doces.forEach(d => {
+                    const imgPlaceholder = d.imagemUrl ? d.imagemUrl : 'doces.jpg';
+                    vitrine.innerHTML += `
+                        <div class="product-card" style="background: #161616; border: 1px solid #252525; padding: 15px; border-radius: 12px; text-align: center;">
+                            <img src="${imgPlaceholder}" alt="${d.nome}" class="product-image" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px;" onerror="this.src='doces.jpg'">
+                            <h3 style="color: #fff; margin-top: 10px; font-size: 18px;">${d.nome}</h3>
+                            <p style="color: #aaa; font-size: 14px; margin: 5px 0;">${d.descricao || ''}</p>
+                            <div class="product-price" style="color: #dfb34c; font-weight: bold; font-size: 20px; margin-top: 10px;">R$ ${Number(d.preco).toFixed(2)}</div>
+                        </div>
+                    `;
+                });
+
+            } catch (erro) {
+                console.error("Erro ao carregar vitrine:", erro);
+                if (loadingMsg) {
+                    loadingMsg.style.display = 'none';
+                }
+                vitrine.innerHTML = '<p style="color: #dc3545; text-align: center; width: 100%; grid-column: 1 / -1;">Erro ao carregar o catálogo de doces. Verifique se o servidor está rodando!</p>';
+            }
+        }
+
+        // Executa a função assim que a página abrir
+        window.onload = carregarDoces;
+    </script>
+</body>
+</html>

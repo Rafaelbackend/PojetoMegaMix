@@ -1,0 +1,14 @@
+# Bloquear a pasta de dependências do Node (é muito pesada e o professor baixa na máquina dele rodando npm install)
+node_modules/
+dist/
+
+# Bloquear arquivos com chaves, senhas e credenciais de banco de dados (Segurança)
+.env
+.env.local
+
+# Arquivos do sistema operacional e logs de erros
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
